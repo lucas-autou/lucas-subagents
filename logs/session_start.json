@@ -1,0 +1,18 @@
+[
+  {
+    "session_id": "test",
+    "source": "startup"
+  },
+  {
+    "session_id": "test-123",
+    "source": "startup"
+  },
+  {
+    "session_id": "test-456",
+    "source": "resume"
+  },
+  {
+    "session_id": "test-789",
+    "source": "clear"
+  }
+]

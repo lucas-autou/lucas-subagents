@@ -1,0 +1,26 @@
+{
+  "name": "staging",
+  "debug": false,
+  "api": {
+    "port": 3000,
+    "host": "0.0.0.0"
+  },
+  "database": {
+    "host": "${DB_HOST}",
+    "port": 5432,
+    "name": "staging_db",
+    "logging": false,
+    "pool": {
+      "min": 2,
+      "max": 10
+    }
+  },
+  "cache": {
+    "enabled": true,
+    "ttl": 3600
+  },
+  "features": {
+    "experimentalFeatures": true,
+    "debugMode": false
+  }
+}

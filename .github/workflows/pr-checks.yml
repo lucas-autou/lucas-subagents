@@ -1,0 +1,49 @@
+name: PR Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  check-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Check commit messages
+        run: |
+          echo "Checking commit message format..."
+          # Add commit message validation here
+  
+  check-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Check for large files
+        run: |
+          find . -type f -size +10M | grep -v .git | if read; then
+            echo "Error: Large files detected (>10MB):"
+            find . -type f -size +10M | grep -v .git
+            exit 1
+          fi
+      
+      - name: Check for sensitive data
+        run: |
+          # Check for potential secrets or keys
+          if grep -r -E "(api_key|apikey|password|secret|private_key)" --include="*.js" --include="*.ts" --include="*.py" --include="*.json" --exclude-dir=node_modules --exclude-dir=.git .; then
+            echo "Warning: Potential sensitive data found"
+          fi
+  
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Run security scan
+        run: |
+          echo "Running security scans..."
+          # Add security scanning tools here
+          # Example: npm audit, pip check, etc.

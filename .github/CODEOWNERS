@@ -1,0 +1,10 @@
+# Default code owners for all files
+* @lucasfernandes
+
+# Specific ownership for deployment files
+.github/ @lucasfernandes
+.github/workflows/ @lucasfernandes
+
+# Application specific ownership
+apps/ @lucasfernandes
+ai_docs/ @lucasfernandes
